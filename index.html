@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSC ICT Exam: Web Design & HTML</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --bg-color: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #4B5563;
+            --border-color: #E5E7EB;
+            --success: #10B981;
+            --danger: #EF4444;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text-main);
+        }
+        .container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 650px;
+            transition: all 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .hidden { display: none !important; }
+        h2 { margin-top: 0; color: var(--primary); font-weight: 700; text-align: center; }
+        p.subtitle { text-align: center; color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem; }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0 25px 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            font-family: inherit;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        button:hover { background-color: var(--primary-hover); }
+        button:active { transform: scale(0.98); }
+        
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid var(--bg-color); padding-bottom: 15px;}
+        #question-counter { font-weight: 600; color: var(--text-muted); font-size: 1.1rem; }
+        #timer { font-size: 1.25rem; font-weight: 700; color: var(--danger); background: #FEE2E2; padding: 5px 12px; border-radius: 6px; }
+        
+        h3#question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        code {
+            background: #F1F5F9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #b91c1c;
+        }
+        pre {
+            background: #1E293B;
+            color: #F8FAFC;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            margin: 12px 0;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover { background: #E5E7EB; }
+        .option-label input[type="radio"] { margin-right: 15px; transform: scale(1.2); accent-color: var(--primary); }
+        .option-label.selected {
+            border-color: var(--primary);
+            background: #EEF2FF;
+        }
+
+        #result-screen h3 { font-size: 1.5rem; margin: 20px 0; }
+        #final-score { font-size: 2.5rem; color: var(--primary); font-weight: 700; }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        #whatsapp-btn button { background-color: var(--success); }
+        #whatsapp-btn button:hover { background-color: #059669; }
+        #whatsapp-btn { text-decoration: none; }
+        
+        #review-btn { background-color: #4B5563; }
+        #review-btn:hover { background-color: #374151; }
+        
+        .review-item {
+            text-align: left;
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #FAFAFA;
+        }
+        .review-item h4 { margin-top: 0; color: var(--text-main); font-size: 1.1rem; line-height: 1.5; }
+        .review-option {
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 6px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+        .review-correct {
+            background: #D1FAE5;
+            border-color: var(--success);
+            color: #065F46;
+            font-weight: 600;
+        }
+        .review-wrong {
+            background: #FEE2E2;
+            border-color: var(--danger);
+            color: #B91C1C;
+        }
+    </style>
+</head>
+<body>
+
+<div id="login-screen" class="container">
+    <h2>HSC ICT Exam: অধ্যায় ৪</h2>
+    <p class="subtitle">পরীক্ষাটি ফুলস্ক্রিনে অনুষ্ঠিত হবে। অন্য ট্যাবে গেলে পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়ে যাবে।</p>
+    <input type="text" id="student-name" placeholder="তোমার পুরো নাম লিখো..." required autocomplete="off">
+    <button onclick="startQuiz()">পরীক্ষা শুরু করো</button>
+</div>
+
+<div id="quiz-screen" class="container hidden">
+    <div class="header-flex">
+        <div id="question-counter">প্রশ্ন: ১/৪০</div>
+        <div id="timer">25:00</div>
+    </div>
+    <div id="question-content"></div>
+    <div id="options-container"></div>
+    <button onclick="nextQuestion()" style="margin-top: 25px;">পরবর্তী প্রশ্ন ➔</button>
+</div>
+
+<div id="result-screen" class="container hidden" style="text-align: center;">
+    <h2>পরীক্ষা সম্পন্ন হয়েছে!</h2>
+    <h3>প্রাপ্ত নম্বর: <br><span id="final-score"></span> <span style="font-size: 1.5rem; color: #4B5563;">/ 40</span></h3>
+    
+    <div class="action-buttons">
+        <button id="review-btn" onclick="showReview()">উত্তর পর্যালোচনা করো</button>
+        <a id="whatsapp-btn" href="#" target="_blank">
+            <button>শিক্ষককে রেজাল্ট পাঠান (WhatsApp)</button>
+        </a>
+    </div>
+</div>
+
+<div id="review-screen" class="container hidden">
+    <h2>উত্তর পর্যালোচনা</h2>
+    <div id="review-content"></div>
+    <button onclick="backToResults()" style="margin-top: 20px;">ফিরে যান</button>
+</div>
+
+<script>
+    const teacherPhone = "8801772931204"; 
+
+    const questions = [
+        { q: "১. HTML-এ সবচেয়ে বড় হেডিং ট্যাগ কোনটি?", code: null, options: ["&lt;h1&gt;", "&lt;h6&gt;", "&lt;head&gt;", "&lt;title&gt;"], a: 0 },
+        { q: "২. আইপি অ্যাড্রেস (IPv4) কত বিটের?", code: null, options: ["১৬", "৩২", "৬৪", "১২৮"], a: 1 },
+        { q: "৩. URL হলো ওয়েবপেইজের-", code: null, options: ["প্রোটোকল", "একক ঠিকানা", "সার্ভার নাম", "ফোল্ডার নাম"], a: 1 },
+        { q: "৪. ব্রাউজার যদি কোনো কারণে ইমেজ লোড করতে ব্যর্থ হয়, তখন ইমেজের পরিবর্তে কোনো টেক্সট প্রদর্শনের জন্য ব্যবহৃত অ্যাট্রিবিউট কোনটি?", code: null, options: ["src", "title", "alt", "align"], a: 2 },
+        { q: "৫. টেবিলের কলামগুলোকে একত্র করতে HTML কোডে কোনটি ব্যবহৃত হয়?", code: null, options: ["rowspan", "colspan", "cellpadding", "cellspacing"], a: 1 },
+        { q: "৬. নিচের কোনটি এম্পটি (Empty) ট্যাগ?", code: null, options: ["&lt;html&gt;", "&lt;title&gt;", "&lt;br&gt;", "&lt;table&gt;"], a: 2 },
+        { q: "৭. a<sup>2</sup> + b<sup>2</sup> এর আউটপুট পেতে সঠিক HTML কোড কোনটি?", code: null, options: ["a&lt;sub&gt;2&lt;/sub&gt; + b&lt;sub&gt;2&lt;/sub&gt;", "a&lt;sup&gt;2&lt;/sup&gt; + b&lt;sup&gt;2&lt;/sup&gt;", "a&lt;b&gt;2&lt;/b&gt; + b&lt;b&gt;2&lt;/b&gt;", "a&lt;strong&gt;2&lt;/strong&gt; + b&lt;strong&gt;2&lt;/strong&gt;"], a: 1 },
+        { q: "৮. RGB (255, 255, 255) কোন রং নির্দেশ করে?", code: null, options: ["কালো", "সাদা", "লাল", "নীল"], a: 1 },
+        { q: "৯. ওয়েবসাইটের বিভিন্ন পেইজের মাঝে সংযোগ স্থাপনে প্রয়োজনীয় ট্যাগ কোনটি?", code: null, options: ["&lt;link&gt;", "&lt;a&gt;", "&lt;href&gt;", "&lt;src&gt;"], a: 1 },
+        { q: "১০. বাংলাদেশে তৈরি প্রথম সার্চ ইঞ্জিন কোনটি?", code: null, options: ["পিপীলিকা", "খোঁজ", "বিজয়", "চরকি"], a: 0 },
+        { q: "১১. ডাইনামিক ওয়েবসাইট তৈরিতে কোন ভাষাটি বেশি ব্যবহৃত হয়?", code: null, options: ["HTML", "CSS", "PHP", "XML"], a: 2 },
+        { q: "১২. নিচের কোডের আউটপুট কোন অক্ষরটি থেকে শুরু হবে?", code: "&lt;ol type=\"A\" start=\"3\"&gt;\n  &lt;li&gt;Mango&lt;/li&gt;\n&lt;/ol&gt;", options: ["A", "B", "C", "D"], a: 2 },
+        { q: "১৩. শিক্ষা প্রতিষ্ঠানে ব্যবহৃত টপ লেভেল ডোমেইনের (TLD) নাম কী?", code: null, options: [".gov", ".edu", ".org", ".com"], a: 1 },
+        { q: "১৪. HTML এর উদ্ভাবক কে?", code: null, options: ["টিম বার্নার্স লি", "মার্ক জাকারবার্গ", "স্টিভ জবস", "বিল গেটস"], a: 0 },
+        { q: "১৫. টেবিলের বর্ডার থেকে ভেতরের ডেটার দূরত্ব নির্ধারণের অ্যাট্রিবিউট কোনটি?", code: null, options: ["cellspacing", "cellpadding", "rowspan", "colspan"], a: 1 },
+        { q: "১৬. নিচের কোনটি কন্টেইনার (Container) ট্যাগ নয়?", code: null, options: ["&lt;p&gt;", "&lt;b&gt;", "&lt;hr&gt;", "&lt;u&gt;"], a: 2 },
+        { q: "১৭. CSS এর পূর্ণরূপ কী?", code: null, options: ["Cascading Style Sheet", "Computer Style Sheet", "Creative Style System", "Cascading System Sheet"], a: 0 },
+        { q: "১৮. H<sub>2</sub>O সংকেতটি ওয়েবপেজে লেখার জন্য কোন ট্যাগটি প্রয়োজন?", code: null, options: ["&lt;sup&gt;", "&lt;sub&gt;", "&lt;small&gt;", "&lt;down&gt;"], a: 1 },
+        { q: "১৯. লিংকে ক্লিক করলে নতুন ট্যাবে ওয়েবপেইজ খুলতে ব্যবহৃত অ্যাট্রিবিউট কোনটি?", code: null, options: ["target=\"_self\"", "target=\"_new\"", "target=\"_blank\"", "target=\"_parent\""], a: 2 },
+        { q: "২০. নিচের কোনটি ওয়েব ব্রাউজার?", code: null, options: ["Google", "Yahoo", "Bing", "Google Chrome"], a: 3 },
+        { q: "২১. IPv6 অ্যাড্রেস কত বিটের?", code: null, options: ["৩২", "৬৪", "১২৮", "২৫৬"], a: 2 },
+        { q: "২২. ওয়েবপেইজের হায়ারার্কিক্যাল (Hierarchical) কাঠামোকে অন্য কী নামে ডাকা হয়?", code: null, options: ["লিনিয়ার", "ট্রি", "নেটওয়ার্ক", "হাইব্রিড"], a: 1 },
+        { q: "২৩. টেবিলের সেলগুলোর মধ্যকার ফাঁকা জায়গা (Space) নির্ধারণ করতে কী ব্যবহৃত হয়?", code: null, options: ["cellspacing", "cellpadding", "border", "margin"], a: 0 },
+        { q: "২৪. ওয়েবপেইজ ডিজাইনে কোন ল্যাঙ্গুয়েজ অত্যাবশ্যক (Must have)?", code: null, options: ["PHP", "JavaScript", "HTML", "Python"], a: 2 },
+        { q: "২৫. \"#FF0000\" কোন রং নির্দেশ করে?", code: null, options: ["সাদা", "কালো", "সবুজ", "লাল"], a: 3 },
+        { q: "২৬. ফন্টের নাম পরিবর্তন করতে ফন্ট ট্যাগের কোন অ্যাট্রিবিউট ব্যবহৃত হয়?", code: null, options: ["size", "color", "face", "name"], a: 2 },
+        { q: "২৭. ডোমেইন নেম সিস্টেমে (DNS) ডোমেইন নেমকে কিসে রূপান্তর করা হয়?", code: null, options: ["URL", "IP Address", "MAC Address", "HTTP"], a: 1 },
+        { q: "২৮. ওয়েবসাইটের মূল পাতাকে (Main page) কী বলা হয়?", code: null, options: ["শেষ পেইজ", "হোমপেইজ", "ইনডেক্স", "ওয়েব পোর্টাল"], a: 1 },
+        { q: "২৯. নিচের কোনটি ইমেজ ফরম্যাট নয়?", code: null, options: [".jpg", ".png", ".gif", ".txt"], a: 3 },
+        { q: "৩০. স্ট্যাটিক ওয়েবপেইজ তৈরিতে প্রধানত প্রয়োজন-", code: null, options: ["HTML ও CSS", "PHP ও MySQL", "ASP ও JSP", "Python ও SQL"], a: 0 },
+        { q: "৩১. HTML ফাইলের সঠিক এক্সটেনশন কোনটি?", code: null, options: [".htl", ".html", ".xml", ".txt"], a: 1 },
+        { q: "৩২. ইন্টারনেটে ওয়েবপেইজ ব্রাউজ করতে ব্যবহৃত প্রোটোকল হলো-", code: null, options: ["FTP", "TCP", "HTTP", "IP"], a: 2 },
+        { q: "৩৩. টেবিলের সারি (Row) তৈরির জন্য কোন ট্যাগ ব্যবহৃত হয়?", code: null, options: ["&lt;td&gt;", "&lt;tr&gt;", "&lt;th&gt;", "&lt;table&gt;"], a: 1 },
+        { q: "৩৪. সার্ভার কম্পিউটারে ওয়েবসাইট সংরক্ষণ করাকে কী বলে?", code: null, options: ["ওয়েব হোস্টিং", "ওয়েব পাবলিশিং", "ডোমেইন হোস্টিং", "সার্চ ইঞ্জিন অপটিমাইজেশন"], a: 0 },
+        { q: "৩৫. HTML কোডে &lt;i&gt; ট্যাগটি কী কাজে ব্যবহৃত হয়?", code: null, options: ["টেক্সট বোল্ড করতে", "টেক্সট আন্ডারলাইন করতে", "টেক্সট ইটালিক করতে", "টেক্সট ডিলিট করতে"], a: 2 },
+        { q: "৩৬. &lt;ul&gt; ট্যাগের সাহায্যে কোন ধরনের লিস্ট তৈরি হয়?", code: null, options: ["অর্ডারড লিস্ট", "আনঅর্ডারড লিস্ট", "ডেফিনিশন লিস্ট", "নেস্টেড লিস্ট"], a: 1 },
+        { q: "৩৭. টেবিলের সেলের ব্যাকগ্রাউন্ড কালার হলুদ করতে কোন কোডটি সঠিক?", code: null, options: ["&lt;td color=\"Yellow\"&gt;", "&lt;td background=\"Yellow\"&gt;", "&lt;td bgcolor=\"Yellow\"&gt;", "&lt;td style=\"Yellow\"&gt;"], a: 2 },
+        { q: "৩৮. কোনটি স্ট্যাটিক ওয়েবসাইটের বৈশিষ্ট্য?", code: null, options: ["ডেটাবেজ সংযুক্ত থাকে", "ব্রাউজারে দ্রুত লোড হয়", "ব্যবহারকারী ইনপুট দিতে পারে", "কন্টেন্ট ঘন ঘন পরিবর্তন হয়"], a: 1 },
+        { q: "৩৯. HTTP-এর পূর্ণরূপ কী?", code: null, options: ["Hyper Text Transfer Protocol", "Higher Text Transfer Protocol", "Hyper Transfer Text Protocol", "Higher Transfer Text Protocol"], a: 0 },
+        { q: "৪০. ওয়েবসাইটের ডোমেইন নেইম রেজিস্ট্রেশনের পর এটিকে ইন্টারনেটে সার্বক্ষণিক প্রদর্শনের জন্য কী করতে হয়?", code: null, options: ["ডিজাইন করতে হয়", "সার্চ ইঞ্জিনে যুক্ত করতে হয়", "ওয়েব হোস্টিং করতে হয়", "পাসওয়ার্ড দিতে হয়"], a: 2 }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let studentName = "";
+    let quizActive = false;
+    let timeLeft = 25 * 60; 
+    let timerInterval;
+    let userAnswers = new Array(questions.length).fill(-1);
+
+    async function startQuiz() {
+        const nameInput = document.getElementById('student-name').value.trim();
+        if (!nameInput) return alert("দয়া করে তোমার নাম লিখো।");
+        studentName = nameInput;
+
+        try {
+            await document.documentElement.requestFullscreen();
+        } catch (e) {
+            alert("পরীক্ষা শুরু করতে ফুলস্ক্রিন পারমিশন প্রয়োজন।");
+            return;
+        }
+
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        quizActive = true;
+        
+        timerInterval = setInterval(updateTimer, 1000);
+        loadQuestion();
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement && quizActive) {
+            forceSubmit("তুমি ফুলস্ক্রিন থেকে বের হয়ে গিয়েছো। খাতা স্বয়ংক্রিয়ভাবে জমা দেওয়া হলো।");
+        }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && quizActive) {
+            forceSubmit("তুমি অন্য ট্যাবে গিয়েছিলে। খাতা স্বয়ংক্রিয়ভাবে জমা দেওয়া হলো।");
+        }
+    });
+
+    function updateTimer() {
+        if (timeLeft <= 0) return forceSubmit("সময় শেষ! খাতা স্বয়ংক্রিয়ভাবে জমা দেওয়া হলো।");
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const s = (timeLeft % 60).toString().padStart(2, '0');
+        document.getElementById('timer').innerText = `${m}:${s}`;
+    }
+
+    function loadQuestion() {
+        const q = questions[currentQuestionIndex];
+        document.getElementById('question-counter').innerText = `প্রশ্ন: ${currentQuestionIndex + 1}/${questions.length}`;
+        
+        let contentHTML = `<h3 id="question-text">${q.q}</h3>`;
+        if (q.code) {
+            contentHTML += `<pre>${q.code}</pre>`;
+        }
+        document.getElementById('question-content').innerHTML = contentHTML;
+
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = "";
+        
+        q.options.forEach((opt, index) => {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            label.innerHTML = `<input type="radio" name="option" value="${index}"> ${opt}`;
+            label.onclick = function() {
+                document.querySelectorAll('.option-label').forEach(el => el.classList.remove('selected'));
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+            };
+            optionsContainer.appendChild(label);
+        });
+    }
+
+    function nextQuestion() {
+        const selected = document.querySelector('input[name="option"]:checked');
+        if (!selected) return alert("দয়া করে একটি উত্তর সিলেক্ট করো।");
+        
+        userAnswers[currentQuestionIndex] = parseInt(selected.value);
+        if (userAnswers[currentQuestionIndex] === questions[currentQuestionIndex].a) {
+            score++;
+        }
+        
+        currentQuestionIndex++;
+        if (currentQuestionIndex >= questions.length) {
+            submitQuiz();
+        } else {
+            loadQuestion();
+        }
+    }
+
+    function forceSubmit(reason) {
+        alert(reason);
+        submitQuiz();
+    }
+
+    function submitQuiz() {
+        quizActive = false;
+        clearInterval(timerInterval);
+        
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(err => console.log(err));
+        }
+        
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-score').innerText = score;
+
+        const message = `Student Name: ${studentName}\nScore: ${score}/${questions.length}`;
+        const whatsappUrl = `https://wa.me/${teacherPhone}?text=${encodeURIComponent(message)}`;
+        document.getElementById('whatsapp-btn').href = whatsappUrl;
+    }
+
+    function showReview() {
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('review-screen').classList.remove('hidden');
+        
+        let reviewHTML = "";
+        questions.forEach((q, qIndex) => {
+            let uAns = userAnswers[qIndex];
+            let cAns = q.a;
+            
+            reviewHTML += `<div class="review-item">`;
+            reviewHTML += `<h4>${q.q}</h4>`;
+            
+            if (q.code) {
+                reviewHTML += `<pre>${q.code}</pre>`;
+            }
+            
+            q.options.forEach((opt, oIndex) => {
+                let divClass = "review-option";
+                if (oIndex === cAns) {
+                    divClass += " review-correct"; 
+                } else if (oIndex === uAns && uAns !== cAns) {
+                    divClass += " review-wrong";
+                }
+                
+                let icon = "";
+                if (oIndex === cAns) icon = "✓ ";
+                else if (oIndex === uAns && uAns !== cAns) icon = "✗ ";
+                
+                reviewHTML += `<div class="${divClass}">${icon}${opt}</div>`;
+            });
+            
+            if (uAns === -1) {
+                reviewHTML += `<div style="color: var(--danger); margin-top: 10px; font-weight: 600;">উত্তর দেওয়া হয়নি</div>`;
+            }
+            
+            reviewHTML += `</div>`;
+        });
+        
+        document.getElementById('review-content').innerHTML = reviewHTML;
+    }
+
+    function backToResults() {
+        document.getElementById('review-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
